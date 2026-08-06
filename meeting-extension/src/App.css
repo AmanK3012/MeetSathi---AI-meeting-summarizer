@@ -1,0 +1,55 @@
+/* App.css — auxiliary styles for the Meetlens popup.
+   Most visual styles are handled by Tailwind utilities in App.tsx and the
+   glassmorphism design system in index.css. This file only contains a few
+   small, non-conflicting enhancements. */
+
+.ring-flash {
+  position: relative;
+}
+
+.ring-flash::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #7534f5, #5b7cff);
+  opacity: 0.25;
+  filter: blur(8px);
+  animation: ringFlash 2s ease-out forwards;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes ringFlash {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* Slim, transparent scrollbars that match the glass aesthetic */
+.scroll-fade-mask::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-fade-mask::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-fade-mask::-webkit-scrollbar-thumb {
+  background: rgb(15 23 42 / 0.16);
+  border-radius: 999px;
+}
+
+.scroll-fade-mask::-webkit-scrollbar-thumb:hover {
+  background: rgb(15 23 42 / 0.28);
+}
+
+/* Disable user-select on decorative icons inside buttons for a cleaner feel */
+button svg {
+  user-select: none;
+}
